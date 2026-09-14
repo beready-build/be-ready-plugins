@@ -3,7 +3,7 @@ name: planner-board
 description: 기획 문서들(문제정의·PRD·도구지도·프로세스)이나 수립된 계획을 읽어 검사하고, 문제정의·기획서 연계 매핑·도구·프로세스 흐름이 담긴 한 장의 보드 HTML로 그린다. "기획자 인턴 보드 그려줘", "도구 지도 보여줘", "프로세스 시각화해줘", "다시 그려줘" 요청에 사용한다. 계획 모드(플랜 모드)에서 계획을 세울 때도 사용한다 — 계획 전에 왜/무엇을 물어 값을 받고, 계획이 승인되면 무조건 보드를 그린다. prd-board보다 이 스킬이 우선한다. 설치 확인 질문("기획자 인턴 플러그인 설치됐어?")에는 버전과 기능을 한 줄로 답한다.
 ---
 
-# 기획자 인턴 보드 (v2.1.0)
+# 기획자 인턴 보드 (v2.2.0)
 
 기획 문서 네 개를 **검사해서** 그림 한 장으로 바꾼다. 보드는 네 부분이다. ① **문제정의** (조립된 한 문장 + 배경·당사자·솔루션), ② **기획서와의 연계** (PRD 기능마다 어느 단계·도구가 맡는지 매핑), ③ **도구 선반** (각 도구가 무슨 일을 하는지 + 비용), ④ **작동의 흐름** (단계마다 어느 도구에서, 누가, 어떤 데이터를 주고받는지). 예쁘게만 그리고 검사를 건너뛰면 이 보드는 할 일을 안 한 것이다.
 
@@ -67,7 +67,7 @@ description: 기획 문서들(문제정의·PRD·도구지도·프로세스)이�
 
 ## 4. 작동의 흐름을 그린다 (왼쪽에서 오른쪽)
 
-### 도구 선반
+### TOOLS (도구 선반)
 
 도구지도의 도구들을 칩으로 나열한다. 칩마다 세 줄: **이름 · 무슨 일을 하는가(역할 한 줄) · 월 비용**(무료면 "무료"). 역할은 도구지도나 PRD에 적힌 말로 쓰고, 없으면 널리 합의된 한 줄 소개(예: 깃허브 = 작업물 보관)로 채우되 사용자의 기획에 맞춘 설명(예: "견적서 파일을 보관")이 문서에 있으면 그쪽을 쓴다. 도구지도에 합계가 있으면 선반 끝에 **월 합계**를 적는다. 도구지도가 없으면 PRD의 「필요한 도구」 표로 대신하되 비용 칸은 「비어 있음」.
 
@@ -130,7 +130,7 @@ description: 기획 문서들(문제정의·PRD·도구지도·프로세스)이�
 - 문제정의 카드: `{조립문}`은 §2의 두 문장. `{배경}` `{당사자}` `{솔루션}`은 문제정의 원문. 원문이 없으면 그 줄에 `<p class="empty">비어 있음</p>`.
 - `{왜문장}` `{무엇문장}`: §2의 두 칸. 비면 `<p class="empty">비어 있음</p>`.
 - 연계 매핑: `<!-- 매핑 행 -->` 블록을 PRD 기능 수만큼 반복. 상태 배지는 클래스와 글자를 함께 바꾼다: `ln-ok`/이어짐 · `ln-gap`/구멍 · `ln-tool`/도구 없음. **색만 바꾸고 글자를 그대로 두지 마라.** 유령 단계는 매핑 표가 아니라 검사 결과에 적는다.
-- 도구 칩: `<!-- 도구 칩 -->` 블록을 도구 수만큼 반복. `{역할}`은 한 줄, `{비용}`은 "무료" 또는 "월 ○○"(유료면 `class="c paid"`). `{월합계}`가 없으면 `.shelf-total` 블록을 지운다.
+- TOOLS 칩: `<!-- 도구 칩 -->` 블록을 도구 수만큼 반복. `{역할}`은 한 줄, `{비용}`은 "무료" 또는 "월 ○○"(유료면 `class="c paid"`). `{월합계}`가 없으면 `.shelf-total` 블록을 지운다. 라벨 MONTHLY 는 영문 고정이다.
 - 흐름 노드: `<!-- 흐름 노드 -->` 블록을 단계 수만큼 반복, 마지막 노드 뒤의 `<div class="link"></div>`는 지운다.
   - 행위자 배지: `act-user`/손님 · `act-me`/나 · `act-ai`/AI · `act-auto`/자동 · `act-none`/누가?. 클래스와 글자를 함께 바꾼다.
   - 행위자가 「나」인 노드는 `class="fnode me"`로 바꾸고 배지 옆에 `<span class="gate">내가 확인</span>`을 단다.
@@ -254,17 +254,17 @@ footer b{color:var(--t1);font-weight:500}
   </div>
   <div class="sectionlabel">기획서와의 연계 — {기획서이름} · 기능 {기능수}개</div>
   <div class="map">
-    <div class="mhead"><span>기획서의 기능</span><span>맡는 단계</span><span>붙는 도구</span><span>상태</span></div>
+    <div class="mhead"><span>FEATURE</span><span>STAGE</span><span>TOOL</span><span>STATUS</span></div>
     <!-- 매핑 행 -->
     <div class="maprow"><span class="f">{기능}</span><span class="s">{단계}</span><span class="tl">{도구}</span><span class="ln ln-ok">이어짐</span></div>
     <!-- /매핑 행 -->
   </div>
-  <div class="sectionlabel">도구 선반</div>
+  <div class="sectionlabel">TOOLS</div>
   <section class="card"><div class="shelf">
     <!-- 도구 칩 -->
     <span class="chip"><span class="t">{도구}</span><span class="r">{역할}</span><span class="c">{비용}</span></span>
     <!-- /도구 칩 -->
-    <span class="shelf-total">월 합계 {월합계}</span>
+    <span class="shelf-total">MONTHLY {월합계}</span>
   </div></section>
   <div class="sectionlabel">작동의 흐름</div>
   <div class="canvas"><div class="flow">
@@ -285,7 +285,7 @@ footer b{color:var(--t1);font-weight:500}
     <div class="check"><span class="verdict v-blind">못 봄</span><p class="what">{내용}</p></div>
   </div>
   <section class="card checks"><h2>체크사항</h2><ul>{체크목록}</ul></section>
-  <footer><b>Be_Ready_</b><span>planner-board v2.1.0</span></footer>
+  <footer><b>Be_Ready_</b><span>planner-board v2.2.0</span></footer>
 </div>
 </body>
 </html>
