@@ -1,0 +1,8 @@
+{
+  "name": "be-ready",
+  "version": "1.0.0",
+  "description": "Be_Ready 모임 대시보드 갱신 플러그인. PRD와 진행을 읽어 Project·Task·Note 를 갱신하고, 올리기 전에 무엇이 나가는지 전부 보여준다",
+  "author": {
+    "name": "Be_Ready_AI"
+  }
+}

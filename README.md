@@ -1,6 +1,9 @@
 # Be_Ready_AI 플러그인
 
-Be_Ready_AI 워크샵 참가자용 플러그인입니다. [입문]은 **prd-board**, 기획자 인턴 워크샵은 **planner-board** 를 설치하시면 됩니다.
+Be_Ready_AI 플러그인입니다.
+
+- **워크샵 참가자** [입문]은 **prd-board**, 기획자 인턴은 **planner-board**, PM 인턴은 **pm-be-ready**.
+- **모임 멤버** 대시보드에 진행을 올리시려면 **be-ready**.
 
 ## 설치 — Claude Desktop
 
@@ -18,7 +21,8 @@ https://github.com/Bradyk9411/be-ready-plugins
 ```
 
 **③ 설치합니다.**
-방금 등록한 **be-ready** 안에 플러그인들이 보입니다. 내 워크샵의 것([입문]=**prd-board**, 기획자 인턴=**planner-board**)을 골라서 설치하세요.
+방금 등록한 **be-ready** 안에 플러그인들이 보입니다. 내 것을 골라서 설치하세요.
+([입문]=**prd-board**, 기획자 인턴=**planner-board**, PM 인턴=**pm-be-ready**, 모임 멤버=**be-ready**)
 어디에 설치할지 물으면 **User**(내 계정 전체)를 고릅니다.
 
 **④ 확인합니다.**
@@ -52,6 +56,12 @@ claude plugin install prd-board@be-ready
 
 ```bash
 claude plugin install planner-board@be-ready
+```
+
+모임 멤버가 대시보드에 진행을 올리시려면 아래를 설치합니다.
+
+```bash
+claude plugin install be-ready@be-ready
 ```
 
 확인은 이걸로 합니다.
@@ -92,6 +102,12 @@ PM 인턴 워크샵에서는 이렇게 말하면 됩니다.
 
 **`/pm-be-ready`** 로 불러도 됩니다. (노션 커넥터 연결이 먼저 필요합니다 — 워크샵 8일차)
 
+모임 대시보드에 올릴 때는 이렇게 말하면 됩니다.
+
+> 대시보드 업데이트
+
+**`/be-ready`** 로 불러도 됩니다. 예전에 붙여넣기로 설정하셨던 분은 처음 한 번만 자동으로 옮겨집니다.
+
 ## 들어 있는 것
 
 - **prd-board** (PRD 시각화): PRD.md를 읽어 한 장의 시각화 보드(PRD보드.html)로 그립니다.
@@ -103,6 +119,10 @@ PM 인턴 워크샵에서는 이렇게 말하면 됩니다.
   씁니다 — 완료율·프로젝트별 진행률 표와 함께, 어느 프로젝트에서 무엇을 끝냈고 무엇이 마감을 넘겼는지
   **눌러서 열리는 링크로** 적습니다. 회고와 다음 주 계획 두 칸은 비워두고 넘깁니다.
   쓰기 전에 계획을 보여주고 확인을 받으며, 만들기만 하고 수정·삭제는 하지 않습니다.
+- **be-ready** (모임 대시보드 갱신): 기획서와 그동안의 진행을 읽어 **이번 주 단계·한 줄·작업 목록**을
+  뽑고, 모임 노션 대시보드에 올립니다. 올리기 전에 **무엇이 나가는지 전부 화면에 보여주고** 확인을 받습니다.
+  회사 이름·주문번호·연락처처럼 공유하면 안 되는 것은 일반화해서 가리고, **몇 개를 어떻게 가렸는지 같이 보여줍니다.**
+  새로 시작하는 작업에 배경이 비어 있으면 짧게 물어보고, 받은 답을 기획서에 먼저 적어둡니다.
 
 ---
 
@@ -125,7 +145,8 @@ claude plugin marketplace update be-ready
 claude plugin update prd-board@be-ready
 ```
 
-(기획자 인턴 워크샵은 `planner-board@be-ready` 로 바꿔 실행하세요.)
+(기획자 인턴 워크샵은 `planner-board@be-ready`, PM 인턴은 `pm-be-ready@be-ready`,
+모임 대시보드는 `be-ready@be-ready` 로 바꿔 실행하세요.)
 
 첫 줄은 **가게 목록**을 새로 받아오고, 둘째 줄이 **설치된 플러그인**을 바꿉니다.
 첫 줄만으로는 설치본이 바뀌지 않을 수 있으니 두 줄 다 하세요.
