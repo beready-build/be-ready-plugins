@@ -17,7 +17,7 @@ Claude Desktop 설정을 열고 **확장 프로그램** → **확장 프로그�
 주소 칸에 아래를 붙여넣으세요.
 
 ```
-https://github.com/Bradyk9411/be-ready-plugins
+https://github.com/beready-build/be-ready-plugins
 ```
 
 **③ 설치합니다.**
@@ -45,7 +45,7 @@ https://github.com/Bradyk9411/be-ready-plugins
 터미널이 있으면 명령 두 줄입니다.
 
 ```bash
-claude plugin marketplace add https://github.com/Bradyk9411/be-ready-plugins
+claude plugin marketplace add https://github.com/beready-build/be-ready-plugins
 ```
 
 ```bash
@@ -73,7 +73,7 @@ claude plugin list
 설치한 플러그인이 **Status: ✔ enabled** 로 보이면 됩니다.
 
 > ⚠️ **주소는 `https://` 를 붙인 전체 주소로 넣으세요.**
-> 축약형(`Bradyk9411/be-ready-plugins`)도 받아들여지지만 **SSH 로 내려받으려 해서**,
+> 축약형(`beready-build/be-ready-plugins`)도 받아들여지지만 **SSH 로 내려받으려 해서**,
 > 깃허브에 SSH 키를 등록해두지 않았으면 여기서 막힙니다.
 > `github.com/...` 처럼 `https://` 없이 넣으면 아예 오류가 납니다.
 
