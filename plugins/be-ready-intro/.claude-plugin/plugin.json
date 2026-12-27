@@ -1,0 +1,17 @@
+{
+  "name": "be-ready-intro",
+  "version": "0.1.0",
+  "description": "Be_Ready_ 입문을 여는 연결 플러그인. 내 페이지에서 만든 입문 키를 넣으면 새 대화에서 입문을 시작할 수 있습니다",
+  "author": {
+    "name": "Be_Ready_AI"
+  },
+  "userConfig": {
+    "intro_key": {
+      "type": "string",
+      "title": "입문 키",
+      "description": "beready.build 내 페이지에서 만든 키를 붙여 넣어 주세요. brk_ 로 시작합니다.",
+      "sensitive": true,
+      "required": true
+    }
+  }
+}

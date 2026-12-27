@@ -24,6 +24,11 @@
       "name": "be-ready",
       "source": "./plugins/be-ready",
       "description": "모임 대시보드 갱신 플러그인. PRD와 진행을 읽어 노션 참여자 대시보드(Project·Task·Note)를 갱신한다. 커뮤니티 멤버용."
+    },
+    {
+      "name": "be-ready-intro",
+      "source": "./plugins/be-ready-intro",
+      "description": "Be_Ready_ 입문을 여는 연결 플러그인. beready.build 내 페이지에서 만든 입문 키를 넣으면 새 대화에서 입문을 시작할 수 있습니다."
     }
   ]
 }

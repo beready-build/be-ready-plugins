@@ -3,6 +3,7 @@
 Be_Ready_AI 플러그인입니다.
 
 - **워크샵 참가자** [입문]은 **prd-board**, 기획자 인턴은 **planner-board**, PM 인턴은 **pm-be-ready**.
+- **새 입문**은 **be-ready-intro**. beready.build 내 페이지에서 만든 입문 키가 필요합니다.
 - **모임 멤버** 대시보드에 진행을 올리시려면 **be-ready**.
 
 ## 설치 — Claude Desktop
